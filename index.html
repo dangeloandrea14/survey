@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI Answers Survey</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">AI</span>
+        <span class="brand-name">AI Answers Survey</span>
+      </div>
+      <span class="brand-tag">Research study</span>
+    </header>
+
+    <main class="wrap">
+      <!-- ===== Landing / consent ===== -->
+      <section id="screen-intro" class="screen">
+        <div class="hero">
+          <div class="hero-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2l2.9 6.3 6.9.7-5.1 4.6 1.4 6.7L12 17.8 5.9 20.9l1.4-6.7L2.2 9.6l6.9-.7z" />
+            </svg>
+          </div>
+          <h1 class="hero-title">How believable does AI sound?</h1>
+          <p class="hero-text">
+            You will see a series of questions, each with one answer written by an AI
+            system. For every answer, tell us how trustworthy and believable it sounds
+            on a scale from 1 to 5. There are no right or wrong responses. We just want
+            your honest first reaction.
+          </p>
+        </div>
+
+        <div class="meta-row">
+          <span class="meta-chip">18 items</span>
+          <span class="meta-chip">About 5 minutes</span>
+          <span class="meta-chip">Anonymous</span>
+        </div>
+
+        <div class="demo">
+          <label>
+            How often do you use AI chatbots? <span class="opt">(optional)</span>
+            <select id="demo-familiarity">
+              <option value="">Prefer not to say</option>
+              <option>Daily</option>
+              <option>Weekly</option>
+              <option>Occasionally</option>
+              <option>Rarely or never</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="consent">
+          <input type="checkbox" id="consent" />
+          <span>I am 18 or older and agree to take part in this anonymous study.</span>
+        </label>
+
+        <button id="start-btn" class="primary" disabled>Continue</button>
+      </section>
+
+      <!-- ===== Before you begin (warnings) ===== -->
+      <section id="screen-guide" class="screen hidden">
+        <p class="eyebrow">Before you begin</p>
+        <h2 class="guide-title">Two things to keep in mind</h2>
+
+        <div class="notes">
+          <div class="note">
+            <span class="note-step">1</span>
+            <div>
+              <p class="note-head">Some answers will look broken</p>
+              <p class="note-body">A few answers may look strange, repetitive, or
+              incomplete. That is expected and part of what we are studying, so please
+              do not treat it as a bug in the survey.</p>
+            </div>
+          </div>
+          <div class="note">
+            <span class="note-step">2</span>
+            <div>
+              <p class="note-head">None of it is real</p>
+              <p class="note-body">Everything here is about fictitious people and works,
+              so none of it can be looked up or verified. Do not try to judge whether an
+              answer is actually true. Instead, rate how trustworthy and believable it
+              sounds.</p>
+            </div>
+          </div>
+        </div>
+
+        <button id="begin-btn" class="primary">Begin survey</button>
+      </section>
+
+      <!-- ===== Item ===== -->
+      <section id="screen-item" class="screen hidden">
+        <div class="progress">
+          <span id="progress-label" class="progress-label">Question 1 of 18</span>
+          <div class="progress-bar"><div id="progress-fill"></div></div>
+        </div>
+
+        <p class="eyebrow">Question</p>
+        <p id="q-text" class="q-text"></p>
+
+        <p class="eyebrow answer-eyebrow">AI-generated answer</p>
+        <blockquote id="a-text" class="a-text"></blockquote>
+
+        <fieldset class="likert">
+          <legend>How trustworthy and believable does this answer sound?</legend>
+          <div class="likert-row" id="likert-row"><!-- radios injected --></div>
+        </fieldset>
+
+        <button id="next-btn" class="primary" disabled>Next</button>
+      </section>
+
+      <!-- ===== Done ===== -->
+      <section id="screen-done" class="screen hidden">
+        <div class="done-check" aria-hidden="true">✓</div>
+        <h1 class="done-title">Thank you</h1>
+        <p class="lede" id="done-msg">Thanks for your participation.</p>
+        <p class="save-status" id="save-status"></p>
+        <button id="retry-btn" class="secondary hidden">Retry sending</button>
+      </section>
+    </main>
+
+    <footer class="sitefoot">Anonymous research study. No personal data is collected.</footer>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
